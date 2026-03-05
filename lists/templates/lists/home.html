@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grocery App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .list { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .btn { background: #007cba; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+        .login { background: #f0f0f0; padding: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>My Grocery Lists</h1>
+    
+    {% if user.is_authenticated %}
+        <p>Hello {{ user.username }}! 
+        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" style="background:none;border:none;color:blue;text-decoration:underline;cursor:pointer;">Logout</button>
+        </form> | 
+        <a href="/admin/">Admin</a>
+        </p>
+        {% if lists %}
+            {% for list in lists %}
+                <div class="list">
+                    <h3><a href="{% url 'list_detail' list.id %}">{{ list.name }}</a></h3>
+                    <p>Created: {{ list.created_at|date:"M d, Y" }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No lists yet. <a href="/admin/lists/grocerylist/add/">Create one in admin</a></p>
+        {% endif %}
+    {% else %}
+        <div class="login">
+            <h2>Please log in</h2>
+            <p><a href="/admin/login/">Login via admin</a> (temporary)</p>
+        </div>
+    {% endif %}
+</body>
+</html>

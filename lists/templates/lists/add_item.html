@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Item</title></head>
+<body>
+    <h1>Add Item to {{ grocery_list.name }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p><input type="text" name="name" placeholder="Item name" required></p>
+        <p><input type="text" name="quantity" placeholder="Quantity"></p>
+        <button type="submit">Add Item</button>
+    </form>
+    <a href="{% url 'list_detail' grocery_list.id %}">Cancel</a>
+</body>
+</html>

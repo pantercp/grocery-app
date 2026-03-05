@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ grocery_list.name }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
+        .item.done { opacity: 0.6; }
+        .add-form { background: #f9f9f9; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .btn { background: #007cba; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>{{ grocery_list.name }}</h1>
+    
+    <div class="add-form">
+        <form method="post" action="{% url 'add_item' grocery_list.id %}">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Item name" required style="padding: 10px; width: 200px;">
+            <input type="text" name="quantity" placeholder="Quantity (optional)">
+            <button type="submit" class="btn">Add Item</button>
+        </form>
+    </div>
+    
+    <h3>Items ({{ items|length }})</h3>
+    {% for item in items %}
+        <div class="item {% if item.is_done %}done{% endif %}">
+            <span>{{ item.name }} {% if item.quantity %}({{ item.quantity }}){% endif %}</span>
+            <small>by {{ item.added_by.username }} on {{ item.added_at|date:"M d, Y" }}</small>
+        </div>
+    {% empty %}
+        <p>No items yet!</p>
+    {% endfor %}
+    
+    <a href="{% url 'home' %}" class="btn">← Back to lists</a>
+</body>
+</html>
